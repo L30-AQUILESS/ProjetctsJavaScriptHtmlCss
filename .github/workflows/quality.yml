@@ -1,0 +1,29 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: node --check scripts.js
+
+      - name: Verify required files
+        shell: bash
+        run: |
+          test -f index.html
+          test -f style.css
+          test -d assets/images
