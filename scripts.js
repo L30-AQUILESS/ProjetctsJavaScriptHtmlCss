@@ -1,25 +1,28 @@
-let list = document.querySelectorAll('.item')
-let next = document.getElementById('next')
-let prev = document.getElementById('prev')
+const slides = [...document.querySelectorAll(".item")];
+const nextButton = document.querySelector("#next");
+const previousButton = document.querySelector("#prev");
 
+let activeIndex = 0;
 
-let count = list.length 
-let active = 0
+function showSlide(index) {
+  slides[activeIndex].classList.remove("active");
+  slides[activeIndex].setAttribute("aria-hidden", "true");
 
+  activeIndex = (index + slides.length) % slides.length;
 
-next.onclick = () => {
-    let activeold = document.querySelector('.active')
-    activeold.classList.remove('active')
-
-    active = active >= count -1 ? 0 : active + 1
-    list[active].classList.add('active')
+  slides[activeIndex].classList.add("active");
+  slides[activeIndex].setAttribute("aria-hidden", "false");
 }
 
-prev.onclick = () => {
-    let activeold = document.querySelector('.active')
-    activeold.classList.remove('active')
+nextButton.addEventListener("click", () => showSlide(activeIndex + 1));
+previousButton.addEventListener("click", () => showSlide(activeIndex - 1));
 
-    active = active <= 0 ? count -1 : active - 1
-    list[active].classList.add('active')
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight") {
+    showSlide(activeIndex + 1);
+  }
 
-}
+  if (event.key === "ArrowLeft") {
+    showSlide(activeIndex - 1);
+  }
+});
